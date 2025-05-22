@@ -1,6 +1,24 @@
 [package]
 name = "rustrat"
 version = "0.1.0"
-edition = "2024"
+edition = "2021"
+
+[[bin]]
+name = "rustrat_client"
+path = "src/client/main.rs"
+
+[[bin]]
+name = "rustrat_server"
+path = "src/server/main.rs"
+
+[lib]
+name = "rustrat"
+path = "src/lib.rs"
 
 [dependencies]
+tokio = { version = "1.0", features = ["full"] }
+serde = { version = "1.0", features = ["derive"] }
+whoami = "1.0"
+hostname = "0.3"
+local-ip-address = "0.5"
+serde_json = "1.0.140"
