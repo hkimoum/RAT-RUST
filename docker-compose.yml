@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  rustrat_server:
+    image: alpine:latest
+    container_name: rustrat_server
+    hostname: rustrat-server
+    volumes:
+      - ./:/app
+    working_dir: /app
+    command: >
+      sh -c "
+      apk add --no-cache rust cargo musl-dev openssl-dev &&
+      cargo build --release --bin rustrat_server &&
+      tail -f /dev/null  # Keep container running
+      "
+    networks:
+      rustrat_net:
+        ipv4_address: 172.20.0.2
+
+  rustrat_client:
+    image: alpine:latest
+    container_name: rustrat_client
+    hostname: rustrat-client
+    volumes:
+      - ./:/app
+    working_dir: /app
+    command: >
+      sh -c "
+      apk add --no-cache rust cargo musl-dev openssl-dev &&
+      cargo build --release --bin rustrat_client &&
+      tail -f /dev/null  # Keep container running
+      "
+    networks:
+      rustrat_net:
+        ipv4_address: 172.20.0.3
+
+networks:
+  rustrat_net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/24
